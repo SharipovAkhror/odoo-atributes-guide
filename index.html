@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Карточки-шпаргалки</title>
+	<style>
+		@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400&display=swap');
+
+		body {
+			background: #f5f6f8;
+			display: flex;
+			justify-content: center;
+			align-items: flex-start;
+			flex-wrap: wrap;
+			gap: 20px;
+			padding: 40px;
+			margin: 0;
+			font-family: 'Open Sans', sans-serif;
+		}
+
+		.card {
+			position: relative;
+			background: #ffffff;
+			width: 360px;
+			padding: 25px;
+			border-radius: 14px;
+			box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+			border: 1px solid #eaeaea;
+			display: flex;
+			flex-direction: column;
+			overflow: hidden;
+		}
+
+		.card::after {
+			content: '';
+			position: absolute;
+			top: -100px;
+			right: -100px;
+			width: 220px;
+			height: 220px;
+			background: url('/img/odoo.jpeg') no-repeat center/cover;
+			opacity: 0.9	;
+			pointer-events: none;
+			z-index: 0;
+		}  
+
+		.header {
+			display: flex;
+			align-items: center;
+			margin-bottom: 15px;
+			z-index: 1;
+			position: relative;
+		}
+
+		.icon-wrapper {
+			width: 40px;
+			height: 40px;
+			flex-shrink: 0;
+			margin-right: 12px;
+		}
+
+		.icon-wrapper img {
+			width: 100%;
+			height: 100%;
+			display: block;
+		}
+
+		.title {
+			font-family: 'Montserrat', sans-serif;
+			font-weight: 700;
+			font-size: 18px;
+			color: #222;
+			margin: 0;
+		}
+
+		.term {
+			font-family: 'Montserrat', sans-serif;
+			font-weight: 600;
+			font-size: 14px;
+			color: #333;
+			margin: 14px 0 4px 0;
+			position: relative;
+			z-index: 1;
+		}
+
+		.description {
+			font-family: 'Open Sans', sans-serif;
+			font-weight: 400;
+			font-size: 13px;
+			color: #555;
+			margin: 0 0 10px 0;
+			line-height: 1.5;
+			position: relative;
+			z-index: 1;
+		}
+
+		.footer {
+			border-top: 1px solid #e5e5e5;
+			padding-top: 8px;
+			margin-top: auto;
+			position: relative;
+			display: flex;
+			align-items: center;
+			z-index: 1;
+
+
+			p {
+				font-size: 11px;
+				color: #777;
+				text-align: right;
+			}
+
+			img {
+				height: 11px;
+				margin-left: 10px;
+			};
+		}
+
+		@media print {
+			body {
+				background: none;
+			}
+
+			.card {
+				box-shadow: none;
+				border: 1px solid #ddd;
+			}
+
+			.card::after {
+				display: none;
+			}
+
+			/* при печати фон убираем */
+		}
+	</style>
+</head>
+
+<body>
+
+	<!-- Продажи -->
+	<div class="card">
+		<div class="header">
+			<div class="icon-wrapper">
+				<img src="/img/Sales.png" alt="Sales">
+			</div>
+			<h2 class="title">Продажи (Sales)</h2>
+		</div>
+
+		<div class="term">SO (Sales Order): Заказ на продажу</div>
+		<p class="description">Документ, который вы создаете, когда клиент что-то у вас покупает. Это основание для
+			отгрузки товара и выставления счета.</p>
+
+		<div class="term">Quotation: Коммерческое предложение</div>
+		<p class="description">Черновик заказа на продажу, который вы отправляете клиенту на согласование. После
+			подтверждения он становится SO.</p>
+
+		<div class="footer">
+			<p>ERP / Business Glossary implemented by</p>
+			<img src="/img/otizim.png" alt="o-tizim">
+		</div>
+	</div>
+
+	<!-- Закупки -->
+	<div class="card">
+		<div class="header">
+			<div class="icon-wrapper">
+				<img src="/img/Purchase.png" alt="Purchase">
+			</div>
+			<h2 class="title">Закупки (Purchase)</h2>
+		</div>
+
+		<div class="term">PO (Purchase Order): Заказ на закупку</div>
+		<p class="description">Документ, который вы отправляете поставщику, чтобы заказать у него товары или услуги.</p>
+
+		<div class="term">RFQ (Request for Quotation): Запрос коммерческого предложения</div>
+		<p class="description">Документ, который вы отправляете нескольким поставщикам, чтобы узнать их цены и условия,
+			прежде чем создать PO.</p>
+
+		<div class="footer">
+			<p>ERP / Business Glossary implemented by</p>
+			<img src="/img/otizim.png" alt="o-tizim">
+		</div>
+	</div>
+
+	<!-- Бухгалтерия -->
+	<div class="card">
+		<div class="header">
+			<div class="icon-wrapper">
+				<img src="/img/Accounting.png" alt="Accounting">
+			</div>
+			<h2 class="title">Бухгалтерия и Счета (Invoicing & Accounting)</h2>
+		</div>
+
+		<div class="term">INV / CINV (Customer Invoice): Счет-фактура клиенту</div>
+		<p class="description">Документ, который вы выставляете клиенту для оплаты после продажи товара или оказания
+			услуги.</p>
+
+		<div class="term">BILL / VINV (Vendor Bill): Счет-фактура от поставщика</div>
+		<p class="description">Документ, который вы получаете от вашего поставщика и должны оплатить.</p>
+
+		<div class="term">RINV (Refund / Customer Credit Note): Возвратный счет</div>
+		<p class="description">Документ для клиента, который аннулирует предыдущий счет. Используется, когда клиент
+			возвращает товар или вы делаете ему скидку после продажи.</p>
+
+		<div class="term">VCN (Vendor Credit Note): Корректировка от поставщика</div>
+		<p class="description">Документ, который вы получаете от поставщика, если вы вернули ему товар. Он уменьшает
+			вашу задолженность перед ним.</p>
+
+		<div class="footer">
+			<p>ERP / Business Glossary implemented by</p>
+			<img src="/img/otizim.png" alt="o-tizim">
+		</div>
+	</div>
+
+	<!-- Склад -->
+	<div class="card">
+		<div class="header">
+			<div class="icon-wrapper">
+				<img src="/img/Inventory.png" alt="Inventory">
+			</div>
+			<h2 class="title">Склад и Логистика (Warehouse & Inventory)</h2>
+		</div>
+
+		<div class="term">WH (Warehouse): Склад</div>
+		<p class="description">Обозначение вашего физического склада или места хранения товаров.</p>
+
+		<div class="term">WH/IN (Receipt): Поступление на склад</div>
+		<p class="description">Операция по приему товаров на склад от поставщика.</p>
+
+		<div class="term">WH/OUT (Delivery Order): Отгрузка со склада</div>
+		<p class="description">Операция по отправке товаров со склада клиенту.</p>
+
+		<div class="term">WH/INT (Internal Transfer): Внутреннее перемещение</div>
+		<p class="description">Перемещение товаров между вашими собственными складами или ячейками.</p>
+
+		<div class="footer">
+			<p>ERP / Business Glossary implemented by</p>
+			<img src="/img/otizim.png" alt="o-tizim">
+		</div>
+	</div>
+
+	<!-- Производство -->
+	<div class="card">
+		<div class="header">
+			<div class="icon-wrapper">
+				<img src="/img/manufacturing.png" alt="">
+			</div>
+			<h2 class="title">Производство (Manufacturing)</h2>
+		</div>
+
+		<div class="term">MO (Manufacturing Order): Производственный заказ</div>
+		<p class="description">Задание на производство определенного количества продукции.</p>
+
+		<div class="term">WO (Work Order): Рабочий приказ</div>
+		<p class="description">Конкретная задача или этап в рамках производственного заказа (например, "сборка", "покраска").</p>
+
+		<div class="term">BOM (Bill of Materials): Спецификация / Ресурсная ведомость</div>	
+		<p class="description">Список всех материалов, компонентов и их количества, необходимых для производства одного изделия.</p>
+
+		<div class="footer">
+			<p>ERP / Business Glossary implemented by</p>
+			<img src="/img/otizim.png" alt="o-tizim">
+		</div>
+	</div>
+
+</body>
+
+</html>
