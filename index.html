@@ -1,174 +1,480 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Odoo Attributes Guide</title>
-    <style>
-        :root {
-            --bg-color: #f0f2f5;
-            --card-bg: #ffffff;
-            --accent-purple: #714B67;
-            --text-main: #333333;
-            --text-muted: #666666;
-        }
+	<meta charset="UTF-8">
+	<title>Карточки-шпаргалки</title>
+	<style>
+		@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400&display=swap');
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background-color: var(--bg-color);
-            margin: 0;
-            padding: 40px;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-            justify-content: center;
-            transition: opacity 0.3s ease-in-out; /* Плавность для анимации */
-        }
+		body {
+			background: #f5f6f8;
+			display: flex;
+			justify-content: start;
+			align-items: flex-start;
+			flex-wrap: wrap;
+			gap: 20px;
+			padding: 40px;
+			margin: 0;
+			font-family: 'Open Sans', sans-serif;
+		}
 
-        /* Структура карточек из твоего оригинала */
-        .card {
-            background: var(--card-bg);
-            border-radius: 12px;
-            padding: 24px;
-            width: 320px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            position: relative;
-            overflow: hidden;
-        }
+		.card {
+			position: relative;
+			background: #ffffff;
+			width: 360px;
+			padding: 25px;
+			border-radius: 14px;
+			box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+			border: 1px solid #eaeaea;
+			display: flex;
+			flex-direction: column;
+			overflow: hidden;
+		}
 
-        /* Пурпурный полукруг из дизайна */
-        .card::after {
-            content: "";
-            position: absolute;
-            top: -20px;
-            right: -20px;
-            width: 80px;
-            height: 80px;
-            background: var(--accent-purple);
-            border-radius: 50%;
-            opacity: 0.15;
-        }
+		.card::after {
+			content: '';
+			position: absolute;
+			top: -100px;
+			right: -100px;
+			width: 220px;
+			height: 220px;
+			background: url('./imgs/odoo.jpeg') no-repeat center/cover;
+			opacity: 0.9	;
+			pointer-events: none;
+			z-index: 0;
+		}  
 
-        h2 { font-size: 1.2rem; margin-top: 0; display: flex; align-items: center; gap: 10px; }
-        .section { margin-bottom: 20px; }
-        .section strong { display: block; font-size: 0.9rem; margin-bottom: 4px; color: var(--text-main); }
-        .section p { font-size: 0.8rem; color: var(--text-muted); margin: 0; line-height: 1.4; }
+		.header {
+			display: flex;
+			align-items: center;
+			margin-bottom: 15px;
+			z-index: 1;
+			position: relative;
+		}
 
-        footer {
-            width: 100%;
-            font-size: 0.75rem;
-            color: #999;
-            margin-top: 20px;
-            border-top: 1px solid #eee;
-            padding-top: 10px;
-        }
+		.icon-wrapper {
+			width: 40px;
+			height: 40px;
+			flex-shrink: 0;
+			margin-right: 12px;
+		}
 
-        /* Кнопка переключения */
-        #lang-switcher {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(0, 0, 0, 0.1);
-            border-radius: 50px;
-            padding: 10px 20px;
-            display: flex;
-            gap: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            z-index: 1000;
-            cursor: pointer;
-            transition: transform 0.2s ease;
-        }
-        #lang-switcher:hover { transform: scale(1.05); }
-        .lang-btn { font-weight: 600; color: #ccc; transition: color 0.3s; font-size: 0.85rem; }
-        .lang-btn.active { color: var(--accent-purple); }
-    </style>
+		.icon-wrapper img {
+			width: 100%;
+			height: 100%;
+			display: block;
+		}
+
+		.title {
+			font-family: 'Montserrat', sans-serif;
+			font-weight: 700;
+			font-size: 18px;
+			color: #222;
+			margin: 0;
+		}
+
+		.term {
+			font-family: 'Montserrat', sans-serif;
+			font-weight: 600;
+			font-size: 14px;
+			color: #333;
+			margin: 14px 0 4px 0;
+			position: relative;
+			z-index: 1;
+		}
+
+		.description {
+			font-family: 'Open Sans', sans-serif;
+			font-weight: 400;
+			font-size: 13px;
+			color: #555;
+			margin: 0 0 10px 0;
+			line-height: 1.5;
+			position: relative;
+			z-index: 1;
+		}
+
+		.footer {
+			border-top: 1px solid #e5e5e5;
+			padding-top: 8px;
+			margin-top: auto;
+			position: relative;
+			display: flex;
+			align-items: center;
+			z-index: 1;
+
+
+			p {
+				font-size: 11px;
+				color: #777;
+				text-align: right;
+			}
+
+			img {
+				height: 11px;
+				margin-left: 10px;
+			};
+		}
+
+		@media print {
+			body {
+				background: none;
+			}
+
+			.card {
+				box-shadow: none;
+				border: 1px solid #ddd;
+			}
+
+			.card::after {
+				display: none;
+			}
+
+			/* при печати фон убираем */
+		}
+
+		/* =============================================
+		   LANGUAGE SWITCHER — ADDED (DO NOT MODIFY ABOVE)
+		   ============================================= */
+
+		body {
+			transition: opacity 0.3s ease;
+		}
+
+		body.lang-fade {
+			opacity: 0;
+		}
+
+		/* Floating switcher button */
+		#lang-switcher {
+			position: fixed;
+			bottom: 28px;
+			right: 28px;
+			z-index: 9999;
+			display: flex;
+			align-items: center;
+			gap: 0;
+			background: rgba(255, 255, 255, 0.55);
+			backdrop-filter: blur(18px) saturate(180%);
+			-webkit-backdrop-filter: blur(18px) saturate(180%);
+			border: 1px solid rgba(255, 255, 255, 0.75);
+			border-radius: 100px;
+			box-shadow:
+				0 4px 24px rgba(0, 0, 0, 0.10),
+				0 1px 4px rgba(0, 0, 0, 0.06),
+				inset 0 1px 0 rgba(255,255,255,0.9);
+			padding: 5px;
+			font-family: 'Montserrat', sans-serif;
+			font-weight: 600;
+			font-size: 13px;
+			letter-spacing: 0.02em;
+			user-select: none;
+		}
+
+		.lang-btn {
+			position: relative;
+			padding: 7px 18px;
+			border-radius: 100px;
+			border: none;
+			background: transparent;
+			color: #888;
+			cursor: pointer;
+			font-family: 'Montserrat', sans-serif;
+			font-weight: 600;
+			font-size: 13px;
+			letter-spacing: 0.03em;
+			transition: color 0.25s ease;
+			outline: none;
+			-webkit-tap-highlight-color: transparent;
+		}
+
+		.lang-btn.active {
+			color: #1a1a1a;
+			background: #ffffff;
+			box-shadow:
+				0 2px 8px rgba(0, 0, 0, 0.10),
+				0 1px 2px rgba(0, 0, 0, 0.06);
+		}
+
+		.lang-btn:not(.active):hover {
+			color: #444;
+		}
+
+		/* Separator dot */
+		#lang-switcher .sep {
+			color: #ccc;
+			font-size: 14px;
+			pointer-events: none;
+			line-height: 1;
+			margin: 0 -2px;
+		}
+	</style>
 </head>
+
 <body>
 
-    <div class="card">
-        <h2 data-ru="Продажи (Sales)" data-uz="Sotuvlar (Sales)">Продажи (Sales)</h2>
-        <div class="section">
-            <strong data-ru="SO (Sales Order): Заказ на продажу" data-uz="SO (Sales Order): Sotuv buyurtmasi">SO (Sales Order): Заказ на продажу</strong>
-            <p data-ru="Документ, подтверждающий продажу товаров." data-uz="Tovarlar sotilganini tasdiqlovchi hujjat.">Документ, подтверждающий продажу товаров.</p>
-        </div>
-        <div class="section">
-            <strong data-ru="Quotation: Коммерческое предложение" data-uz="Quotation: Tijorat taklifi">Quotation: Коммерческое предложение</strong>
-            <p data-ru="Черновик заказа на продажу." data-uz="Sotuv buyurtmasining loyihasi.">Черновик заказа на продажу.</p>
-        </div>
-        <footer>ERP / <span data-ru="Business Glossary" data-uz="Business Obzor">Business Glossary</span> implemented by <b>O-TIZIM</b></footer>
-    </div>
+	<!-- Продажи -->
+	<div class="card">
+		<div class="header">
+			<div class="icon-wrapper">
+				<img src="./imgs/sales.png" alt="Sales">
+			</div>
+			<h2 class="title"
+				data-ru="Продажи (Sales)"
+				data-uz="Sotuv (Sales)">Продажи (Sales)</h2>
+		</div>
 
-    <div class="card">
-        <h2 data-ru="Закупки (Purchase)" data-uz="Xaridlar (Purchase)">Закупки (Purchase)</h2>
-        <div class="section">
-            <strong data-ru="PO (Purchase Order): Заказ на закупку" data-uz="PO (Purchase Order): Xarid buyurtmasi">PO (Purchase Order): Заказ на закупку</strong>
-            <p data-ru="Документ для заказа товаров у поставщика." data-uz="Yetkazib beruvchidan tovar buyurtma qilish hujjati.">Документ для заказа товаров у поставщика.</p>
-        </div>
-    </div>
+		<div class="term"
+			data-ru="SO (Sales Order): Заказ на продажу"
+			data-uz="SO (Sales Order): Sotuv buyurtmasi">SO (Sales Order): Заказ на продажу</div>
+		<p class="description"
+			data-ru="Документ, который вы создаете, когда клиент что-то у вас покупает. Это основание для отгрузки товара и выставления счета."
+			data-uz="Mijoz sizdan biror narsa sotib olganida yaratiladigan hujjat. Bu tovarni jo'natish va hisob-faktura berish uchun asos bo'ladi.">Документ, который вы создаете, когда клиент что-то у вас покупает. Это основание для
+			отгрузки товара и выставления счета.</p>
 
-    <div class="card">
-        <h2 data-ru="Бухгалтерия и Счета" data-uz="Buxgalteriya va Hisoblar">Бухгалтерия и Счета</h2>
-        <div class="section">
-            <strong data-ru="INV (Invoice): Счет-фактура" data-uz="INV (Invoice): Hisob-faktura">INV (Invoice): Счет-фактура</strong>
-            <p data-ru="Документ для оплаты клиентом." data-uz="Mijoz to'lov qilishi uchun hujjat.">Документ для оплаты клиентом.</p>
-        </div>
-    </div>
+		<div class="term"
+			data-ru="Quotation: Коммерческое предложение"
+			data-uz="Quotation: Tijorat taklifi">Quotation: Коммерческое предложение</div>
+		<p class="description"
+			data-ru="Черновик заказа на продажу, который вы отправляете клиенту на согласование. После подтверждения он становится SO."
+			data-uz="Mijozga kelishish uchun yuborilgan sotuv buyurtmasining qoralamasi. Tasdiqlangandan so'ng u SO ga aylanadi.">Черновик заказа на продажу, который вы отправляете клиенту на согласование. После
+			подтверждения он становится SO.</p>
 
-    <div class="card">
-        <h2 data-ru="Склад и Логистика" data-uz="Ombor va Logistika">Склад и Логистика</h2>
-        <div class="section">
-            <strong data-ru="WH (Warehouse): Склад" data-uz="WH (Warehouse): Ombor">WH (Warehouse): Склад</strong>
-            <p data-ru="Место хранения товаров." data-uz="Tovarlar saqlanadigan joy.">Место хранения товаров.</p>
-        </div>
-    </div>
+		<div class="footer">
+			<p
+				data-ru="ERP / Business Glossary implemented by"
+				data-uz="ERP / Biznes obzori tomonidan amalga oshirildi">ERP / Business Glossary implemented by</p>
+			<img src="./imgs/otizim.png" alt="o-tizim">
+		</div>
+	</div>
 
-    <div id="lang-switcher" onclick="changeLanguage()">
-        <span id="btn-ru" class="lang-btn active">RU</span>
-        <span style="color: #eee">|</span>
-        <span id="btn-uz" class="lang-btn">UZ</span>
-    </div>
+	<!-- Закупки -->
+	<div class="card">
+		<div class="header">
+			<div class="icon-wrapper">
+				<img src="./imgs/purchase.png" alt="Purchase">
+			</div>
+			<h2 class="title"
+				data-ru="Закупки (Purchase)"
+				data-uz="Xarid (Purchase)">Закупки (Purchase)</h2>
+		</div>
 
-    <script>
-        function changeLanguage() {
-            const body = document.body;
-            const btnRu = document.getElementById('btn-ru');
-            const btnUz = document.getElementById('btn-uz');
-            const isCurrentlyRu = btnRu.classList.contains('active');
-            const nextLang = isCurrentlyRu ? 'uz' : 'ru';
+		<div class="term"
+			data-ru="PO (Purchase Order): Заказ на закупку"
+			data-uz="PO (Purchase Order): Xarid buyurtmasi">PO (Purchase Order): Заказ на закупку</div>
+		<p class="description"
+			data-ru="Документ, который вы отправляете поставщику, чтобы заказать у него товары или услуги."
+			data-uz="Yetkazib beruvchiga tovar yoki xizmatlarni buyurtma qilish uchun yuboriladigan hujjat.">Документ, который вы отправляете поставщику, чтобы заказать у него товары или услуги.</p>
 
-            // 1. Анимация исчезновения
-            body.style.opacity = "0";
+		<div class="term"
+			data-ru="RFQ (Request for Quotation): Запрос коммерческого предложения"
+			data-uz="RFQ (Request for Quotation): Tijorat taklifi so'rovi">RFQ (Request for Quotation): Запрос коммерческого предложения</div>
+		<p class="description"
+			data-ru="Документ, который вы отправляете нескольким поставщикам, чтобы узнать их цены и условия, прежде чем создать PO."
+			data-uz="PO yaratishdan oldin bir nechta yetkazib beruvchilarga ularning narxlari va shartlarini bilish uchun yuboriladigan hujjat.">Документ, который вы отправляете нескольким поставщикам, чтобы узнать их цены и условия,
+			прежде чем создать PO.</p>
 
-            setTimeout(() => {
-                // 2. Смена текста
-                document.querySelectorAll('[data-ru]').forEach(el => {
-                    el.textContent = el.getAttribute('data-' + nextLang);
-                });
+		<div class="footer">
+			<p
+				data-ru="ERP / Business Glossary implemented by"
+				data-uz="ERP / Biznes obzori tomonidan amalga oshirildi">ERP / Business Glossary implemented by</p>
+			<img src="./imgs/otizim.png" alt="o-tizim">
+		</div>
+	</div>
 
-                // 3. Обновление кнопок
-                btnRu.classList.toggle('active');
-                btnUz.classList.toggle('active');
+	<!-- Бухгалтерия -->
+	<div class="card">
+		<div class="header">
+			<div class="icon-wrapper">
+				<img src="./imgs/Accounting.png" alt="Accounting">
+			</div>
+			<h2 class="title"
+				data-ru="Бухгалтерия и Счета (Invoicing & Accounting)"
+				data-uz="Moliya va Hisob-fakturalar (Invoicing & Accounting)">Бухгалтерия и Счета (Invoicing & Accounting)</h2>
+		</div>
 
-                // 4. Появление текста обратно
-                body.style.opacity = "1";
-                
-                localStorage.setItem('userLang', nextLang);
-            }, 300);
-        }
+		<div class="term"
+			data-ru="INV / CINV (Customer Invoice): Счет-фактура клиенту"
+			data-uz="INV / CINV (Customer Invoice): Mijozga hisob-faktura">INV / CINV (Customer Invoice): Счет-фактура клиенту</div>
+		<p class="description"
+			data-ru="Документ, который вы выставляете клиенту для оплаты после продажи товара или оказания услуги."
+			data-uz="Tovar sotilgandan yoki xizmat ko'rsatilgandan so'ng mijozga to'lov uchun beriladigan hujjat.">Документ, который вы выставляете клиенту для оплаты после продажи товара или оказания
+			услуги.</p>
 
-        // При загрузке проверяем сохраненный язык
-        window.onload = () => {
-            const saved = localStorage.getItem('userLang');
-            if (saved === 'uz') {
-                document.querySelectorAll('[data-ru]').forEach(el => {
-                    el.textContent = el.getAttribute('data-uz');
-                });
-                document.getElementById('btn-ru').classList.remove('active');
-                document.getElementById('btn-uz').classList.add('active');
-            }
-        };
-    </script>
+		<div class="term"
+			data-ru="BILL / VINV (Vendor Bill): Счет-фактура от поставщика"
+			data-uz="BILL / VINV (Vendor Bill): Yetkazib beruvchidan hisob-faktura">BILL / VINV (Vendor Bill): Счет-фактура от поставщика</div>
+		<p class="description"
+			data-ru="Документ, который вы получаете от вашего поставщика и должны оплатить."
+			data-uz="Yetkazib beruvchidan keladigan va to'lanishi kerak bo'lgan hujjat.">Документ, который вы получаете от вашего поставщика и должны оплатить.</p>
+
+		<div class="term"
+			data-ru="RINV (Refund / Customer Credit Note): Возвратный счет"
+			data-uz="RINV (Refund / Customer Credit Note): Qaytarish hisobi">RINV (Refund / Customer Credit Note): Возвратный счет</div>
+		<p class="description"
+			data-ru="Документ для клиента, который аннулирует предыдущий счет. Используется, когда клиент возвращает товар или вы делаете ему скидку после продажи."
+			data-uz="Avvalgi hisob-fakturani bekor qiladigan mijoz uchun hujjat. Mijoz tovarni qaytarganida yoki sotuvdan keyin chegirma berilganida ishlatiladi.">Документ для клиента, который аннулирует предыдущий счет. Используется, когда клиент
+			возвращает товар или вы делаете ему скидку после продажи.</p>
+
+		<div class="term"
+			data-ru="VCN (Vendor Credit Note): Корректировка от поставщика"
+			data-uz="VCN (Vendor Credit Note): Yetkazib beruvchidan tuzatish">VCN (Vendor Credit Note): Корректировка от поставщика</div>
+		<p class="description"
+			data-ru="Документ, который вы получаете от поставщика, если вы вернули ему товар. Он уменьшает вашу задолженность перед ним."
+			data-uz="Tovarni yetkazib beruvchiga qaytarganingizda oladigan hujjat. U unga bo'lgan qarzingizni kamaytiradi.">Документ, который вы получаете от поставщика, если вы вернули ему товар. Он уменьшает
+			вашу задолженность перед ним.</p>
+
+		<div class="footer">
+			<p
+				data-ru="ERP / Business Glossary implemented by"
+				data-uz="ERP / Biznes obzori tomonidan amalga oshirildi">ERP / Business Glossary implemented by</p>
+			<img src="./imgs/otizim.png" alt="o-tizim">
+		</div>
+	</div>
+
+	<!-- Склад -->
+	<div class="card">
+		<div class="header">
+			<div class="icon-wrapper">
+				<img src="./imgs/inventory.png" alt="Inventory">
+			</div>
+			<h2 class="title"
+				data-ru="Склад и Логистика (Warehouse & Inventory)"
+				data-uz="Ombor va Logistika (Warehouse & Inventory)">Склад и Логистика (Warehouse & Inventory)</h2>
+		</div>
+
+		<div class="term"
+			data-ru="WH (Warehouse): Склад"
+			data-uz="WH (Warehouse): Ombor">WH (Warehouse): Склад</div>
+		<p class="description"
+			data-ru="Обозначение вашего физического склада или места хранения товаров."
+			data-uz="Sizning fizik omboringiz yoki tovar saqlash joyingizning belgisi.">Обозначение вашего физического склада или места хранения товаров.</p>
+
+		<div class="term"
+			data-ru="WH/IN (Receipt): Поступление на склад"
+			data-uz="WH/IN (Receipt): Omborga qabul qilish">WH/IN (Receipt): Поступление на склад</div>
+		<p class="description"
+			data-ru="Операция по приему товаров на склад от поставщика."
+			data-uz="Yetkazib beruvchidan omborga tovarlarni qabul qilish amali.">Операция по приему товаров на склад от поставщика.</p>
+
+		<div class="term"
+			data-ru="WH/OUT (Delivery Order): Отгрузка со склада"
+			data-uz="WH/OUT (Delivery Order): Ombordan jo'natish">WH/OUT (Delivery Order): Отгрузка со склада</div>
+		<p class="description"
+			data-ru="Операция по отправке товаров со склада клиенту."
+			data-uz="Ombordan mijozga tovarlarni yuborish amali.">Операция по отправке товаров со склада клиенту.</p>
+
+		<div class="term"
+			data-ru="WH/INT (Internal Transfer): Внутреннее перемещение"
+			data-uz="WH/INT (Internal Transfer): Ichki ko'chirish">WH/INT (Internal Transfer): Внутреннее перемещение</div>
+		<p class="description"
+			data-ru="Перемещение товаров между вашими собственными складами или ячейками."
+			data-uz="Tovarlarni o'z omborlari yoki kataklar o'rtasida ko'chirish.">Перемещение товаров между вашими собственными складами или ячейками.</p>
+
+		<div class="footer">
+			<p
+				data-ru="ERP / Business Glossary implemented by"
+				data-uz="ERP / Biznes obzori tomonidan amalga oshirildi">ERP / Business Glossary implemented by</p>
+			<img src="./imgs/otizim.png" alt="o-tizim">
+		</div>
+	</div>
+
+	<!-- Производство -->
+	<div class="card">
+		<div class="header">
+			<div class="icon-wrapper">
+				<img src="./imgs/manufacturing.png" alt="">
+			</div>
+			<h2 class="title"
+				data-ru="Производство (Manufacturing)"
+				data-uz="Ishlab chiqarish (Manufacturing)">Производство (Manufacturing)</h2>
+		</div>
+
+		<div class="term"
+			data-ru="MO (Manufacturing Order): Производственный заказ"
+			data-uz="MO (Manufacturing Order): Ishlab chiqarish buyurtmasi">MO (Manufacturing Order): Производственный заказ</div>
+		<p class="description"
+			data-ru="Задание на производство определенного количества продукции."
+			data-uz="Muayyan miqdordagi mahsulot ishlab chiqarish topshirig'i.">Задание на производство определенного количества продукции.</p>
+
+		<div class="term"
+			data-ru="WO (Work Order): Рабочий приказ"
+			data-uz="WO (Work Order): Ish buyrug'i">WO (Work Order): Рабочий приказ</div>
+		<p class="description"
+			data-ru="Конкретная задача или этап в рамках производственного заказа (например, &quot;сборка&quot;, &quot;покраска&quot;)."
+			data-uz="Ishlab chiqarish buyurtmasi doirasidagi aniq vazifa yoki bosqich (masalan, &quot;yig'ish&quot;, &quot;bo'yash&quot;).">Конкретная задача или этап в рамках производственного заказа (например, "сборка", "покраска").</p>
+
+		<div class="term"
+			data-ru="BOM (Bill of Materials): Спецификация / Ресурсная ведомость"
+			data-uz="BOM (Bill of Materials): Materiallar ro'yxati / Resurs vedomosti">BOM (Bill of Materials): Спецификация / Ресурсная ведомость</div>	
+		<p class="description"
+			data-ru="Список всех материалов, компонентов и их количества, необходимых для производства одного изделия."
+			data-uz="Bitta mahsulot ishlab chiqarish uchun zarur bo'lgan barcha materiallar, komponentlar va ularning miqdori ro'yxati.">Список всех материалов, компонентов и их количества, необходимых для производства одного изделия.</p>
+
+		<div class="footer">
+			<p
+				data-ru="ERP / Business Glossary implemented by"
+				data-uz="ERP / Biznes obzori tomonidan amalga oshirildi">ERP / Business Glossary implemented by</p>
+			<img src="./imgs/otizim.png" alt="o-tizim">
+		</div>
+	</div>
+
+	<!-- =============================================
+	     LANGUAGE SWITCHER UI — ADDED
+	     ============================================= -->
+	<div id="lang-switcher" role="group" aria-label="Language switcher">
+		<button class="lang-btn" id="btn-ru" onclick="setLang('ru')">RU</button>
+		<span class="sep">·</span>
+		<button class="lang-btn" id="btn-uz" onclick="setLang('uz')">UZ</button>
+	</div>
+
+	<!-- =============================================
+	     LANGUAGE SWITCHER SCRIPT — ADDED
+	     ============================================= -->
+	<script>
+		(function () {
+			// ── Helpers ──────────────────────────────────────────────
+			const STORAGE_KEY = 'preferred_lang';
+			const FADE_DURATION = 300; // ms — matches CSS transition
+
+			function applyLang(lang) {
+				// Swap text on all elements that carry data-ru / data-uz
+				document.querySelectorAll('[data-ru][data-uz]').forEach(function (el) {
+					el.textContent = el.getAttribute('data-' + lang);
+				});
+
+				// Update <html lang> attribute for accessibility
+				document.documentElement.lang = lang;
+
+				// Highlight the active button
+				document.getElementById('btn-ru').classList.toggle('active', lang === 'ru');
+				document.getElementById('btn-uz').classList.toggle('active', lang === 'uz');
+			}
+
+			// ── Public switch function (called by onclick) ────────────
+			window.setLang = function (lang) {
+				var body = document.body;
+
+				// Fade out
+				body.classList.add('lang-fade');
+
+				setTimeout(function () {
+					// Swap content while invisible
+					applyLang(lang);
+					localStorage.setItem(STORAGE_KEY, lang);
+
+					// Fade back in
+					body.classList.remove('lang-fade');
+				}, FADE_DURATION);
+			};
+
+			// ── Init on load ──────────────────────────────────────────
+			var saved = localStorage.getItem(STORAGE_KEY) || 'ru';
+			applyLang(saved); // instant apply, no fade on first load
+		})();
+	</script>
+
 </body>
+
 </html>
